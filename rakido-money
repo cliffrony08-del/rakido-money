@@ -1,0 +1,108 @@
+backend/.env.example
+backend/package.json
+backend/server.js
+backend/routes/auth.routes.js
+backend/routes/transactions.routes.js
+backend/routes/users.routes.js
+backend/routes/admin.routes.js
+backend/routes/exchange.routes.js
+backend/models/User.js
+backend/models/Transaction.js
+backend/middleware/auth.js
+mobile/package.json
+mobile/App.js
+mobile/store/index.js
+mobile/store/slices/authSlice.js
+mobile/store/slices/transactionSlice.js
+mobile/store/slices/exchangeSlice.js
+mobile/screens/auth/LoginScreen.js
+mobile/screens/auth/RegisterScreen.js
+mobile/screens/home/HomeScreen.js
+mobile/screens/transactions/SendMoneyScreen.js
+mobile/screens/transactions/TransactionHistoryScreen.js
+mobile/screens/profile/ProfileScreen.js
+mobile/services/api.js
+admin-dashboard/package.json
+admin-dashboard/public/index.html
+admin-dashboard/src/App.js
+admin-dashboard/src/App.css
+admin-dashboard/src/components/Sidebar.js
+admin-dashboard/src/components/Sidebar.css
+admin-dashboard/src/pages/Dashboard.js
+admin-dashboard/src/pages/Transactions.js
+admin-dashboard/src/pages/Users.js
+admin-dashboard/src/pages/Reports.js
+docs/API.md
+docs/SETUP.md
+# Open terminal/command prompt
+git clone https://github.com/cliffrory08-del/rakido-money.git
+cd rakido-money
+# Download from: https://www.mongodb.com/try/download/community
+# Follow installation wizard
+# Then verify installation:
+mongod --version
+cd backend
+npm install
+# Copy the example file
+cp .env.example .env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/rakido-money
+
+# If using MongoDB Atlas, use this instead:
+MONGODB_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/rakido-money
+
+JWT_SECRET=your-super-secret-jwt-key-change-this-12345
+JWT_EXPIRE=7d
+EXCHANGE_RATE_API=https://api.exchangerate-api.com/v4/latest
+CORS_ORIGIN=http://localhost:3000,http://localhost:19000
+npm run dev
+✅ MongoDB Connected
+🚀 RAKIDO MONEY Server running on port 5000
+📍 Environment: development
+# Open NEW terminal window (don't close the backend one)
+cd rakido-money/mobile
+npm install
+npm start
+Expo DevTools is running at http://localhost:19000
+Tunnel URL: exp://...
+Press 'a' in the terminal
+1. Install Expo Go app from App Store/Play Store
+2. Scan the QR code shown in terminal
+# Open THIRD terminal window
+cd rakido-money/admin-dashboard
+npm install
+npm start
+Compiled successfully!
+You can now view admin-dashboard in the browser.
+Open http://localhost:3000 to view it in your browser.
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "Password123",
+    "fullName": "John Doe",
+    "phone": "+1234567890"
+  }'
+# First, get your token after login (shown in console)
+# Then add funds:
+curl -X POST http://localhost:5000/api/users/add-funds \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"amount": 1000}'
+# Make sure MongoDB is running
+# For local: mongod should be running
+# For Atlas: Check connection string in .env
+# Change port in backend/.env
+PORT=5001
+const API_BASE_URL = 'http://YOUR_COMPUTER_IP:5000/api';
+# Clear cache and retry
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+✅ Phase 1: Environment Setup (MongoDB, Node.js)
+✅ Phase 2: Backend (Port 5000)
+✅ Phase 3: Mobile App (Expo Simulator)
+✅ Phase 4: Admin Dashboard (Port 3000)
+✅ Phase 5: Test Everything
+✅ Ready for Production!
